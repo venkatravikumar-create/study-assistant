@@ -1,4 +1,3 @@
-%%writefile app.py
 import gradio as gr
 from google import genai
 from google.genai import types
@@ -45,4 +44,8 @@ demo = gr.Interface(
     description="Ask a question and get an answer from your AI study assistant with a chosen personality."
 )
 
-demo.launch(debug=True)
+if __name__ == "__main__":
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860))
+    )
